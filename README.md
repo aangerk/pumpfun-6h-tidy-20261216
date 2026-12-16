@@ -39,8 +39,8 @@ guardrail on pace and sells immediately. Full rationale: `STRATEGY.md`.
 ## Dev-window result (honest)
 
 On the kit's frozen dev dataset (128,058 events), `grade-local` gave net
-**−0.035 SOL**, 58 coins / 58 round trips, win rate 19%, max drawdown
-1.0%, guardrails met. That is below holding cash on the dev window — a
+**−0.029 SOL**, 58 coins / 58 round trips, win rate 17%, max drawdown
+0.9%, guardrails met. That is below holding cash on the dev window — a
 small, controlled loss, not a proven edge. The final window is a fresh
 6 hours of chain data; this entry bets the second-wave pattern generalises
 better than launch-chasing momentum, with drawdown kept tiny either way.

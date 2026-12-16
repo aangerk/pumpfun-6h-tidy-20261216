@@ -47,8 +47,16 @@ const STOP_LOSS = -0.09;
 const TRAIL_ARM = 0.14; // trailing stop arms after +14%
 const TRAIL_DROP = 0.07; // ...and exits 7% below the position peak
 const MAX_HOLD_SLOTS = 600;
-const STALE_SLOTS = 180; // no trades at all -> leave
-const OUTFLOW_EXIT_SOL = 0.8; // net outflow over FLOW_WINDOW -> leave
+// No trades at all for 120 slots -> leave. Tightened from 180: the
+// second-wave thesis needs live flow, and a dead curve only ties up one
+// of five position slots while its exit liquidity thins; leaving earlier
+// frees the slot for a fresh pullback and cuts stale-exit slippage risk.
+const STALE_SLOTS = 120;
+// Net outflow over FLOW_WINDOW -> leave. Tightened from 0.8 SOL: against
+// a 0.12 SOL ticket on a >=12 SOL reserve curve, 0.55 SOL of net selling
+// in 25 slots is already distribution, not noise; exiting there reacts
+// before the -9% stop is the only thing left to save the position.
+const OUTFLOW_EXIT_SOL = 0.55;
 
 // Probe pacing: aim for 26 round-tripped mints (guardrail is 20) spread
 // over an assumed ~54,000-slot final window, front-loaded a little.

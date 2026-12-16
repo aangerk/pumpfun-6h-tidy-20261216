@@ -43,8 +43,10 @@ We buy that pullback once, small, and leave fast in either direction.
   allows them (no knowingly-rejected orders).
 - Exits, whichever first: +28% take-profit; −9% hard stop-loss; trailing
   stop (arms at +14%, exits 7% below the position peak); creator sells;
-  net outflow ≥0.8 SOL over 25 slots; 180 slots with no trades; 600-slot
-  max hold. A failed/rejected sell is retried on the next batch.
+  net outflow ≥0.55 SOL over 25 slots; 120 slots with no trades; 600-slot
+  max hold. A failed/rejected sell is retried on the next batch. (The
+  outflow and stale thresholds were tightened from 0.8 SOL / 180 slots in
+  revision: distribution and dead flow should free the slot earlier.)
 
 ## Guardrail probe lane
 
@@ -56,10 +58,13 @@ practice real entries (58 mints on dev) clear it without help.
 
 ## Dev-window evidence (kit `grade-local`, process driver)
 
-- V1 (final parameters): net **−0.035244923 SOL**, 116 fills / 58 coins /
-  58 round trips, win rate 19.0%, max drawdown 1.01%, fees 0.105 SOL
-  curve + 0.012 SOL tx, guardrails met, action log
-  `4bc44f70f91414dad7742e0d1935465ee719362d3e3e752fa6f3c6bcf13bcde2`,
+- V1 (original parameters): net −0.035244923 SOL, 116 fills / 58 coins,
+  win rate 19.0%, max drawdown 1.01%, guardrails met.
+- V1-revised (final; stale exit 180→120 slots, outflow exit 0.8→0.55 SOL):
+  net **−0.029196835 SOL**, 116 fills / 58 coins / 58 round trips, win
+  rate 17.2%, max drawdown 0.91%, fees 0.105 SOL curve + 0.012 SOL tx,
+  guardrails met, action log
+  `1bdfa45fcc0d2ae9a4b789dc8c49458e406b8e360e0445820955ed7218c0ab18`,
   L1 regrade reproduced byte for byte.
 - V2 (take-profit 45%, trailing arm 18%/drop 9%): net −0.047921783 SOL —
   letting winners run longer hurt on dev, so V1's exits were restored.
